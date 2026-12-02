@@ -23,7 +23,7 @@ Zero cloud dependencies, zero monthly API bills (OpenAI / Anthropic / Groq), and
 
 > 💡 **Ready to launch your own offline AI mobile app?**  
 > Skip hundreds of hours of debugging native C++ throttles, background foreground services, and document extractors.  
-> 👉 **[Buy on Codester Marketplace ($39)](https://www.codester.com/items/75670/localai-mobile-react-native-offline-ai-kit?ref=DarkRyoshin)** | **[Download on Gumroad ($39)](https://darkryoshin.gumroad.com/l/localai-mobile)** | **[Architecture Deep-Dive →](ARCHITECTURE.md)**
+> 👉 **[Buy on Codester Marketplace ($39)](https://www.codester.com/items/75670/localai-mobile-react-native-offline-ai-kit?ref=DarkRyoshin)** | **[Download on Gumroad ($39)](https://darkryoshin.gumroad.com/l/localai-mobile)** | **[Architecture Deep-Dive →](ARCHITECTURE.md)** | **[Customization Guide →](CUSTOMIZATION_GUIDE.md)**
 
 ### 🎬 Live On-Device Demo
 
