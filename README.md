@@ -1,12 +1,13 @@
-# LocalAI Mobile — Turnkey On-Device AI Starter Kit
+# LocalAI Mobile — Ship a 100% Offline AI App in 1 Weekend ($0/mo API Bills)
 
 <p align="center">
   <img src="assets/banner.png" alt="LocalAI Mobile Banner" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://www.codester.com/items/75670/localai-mobile-react-native-offline-ai-kit?ref=DarkRyoshin"><img src="https://img.shields.io/badge/🛍️%20Buy%20on%20Codester-($39)-0284c7?style=for-the-badge&logo=codeforces&logoColor=white" alt="Buy on Codester" /></a>
+  <a href="https://github.com/Itsvks17/localai-mobile/releases/tag/v1.0.0-demo"><img src="https://img.shields.io/badge/📱%20Free%20Demo%20APK-v1.0.0--demo-10b981?style=for-the-badge&logo=android&logoColor=white" alt="Download Free Demo APK" /></a>
   <a href="https://darkryoshin.gumroad.com/l/localai-mobile"><img src="https://img.shields.io/badge/🚀%20Get%20on%20Gumroad-($39)-ff90e8?style=for-the-badge&logo=gumroad&logoColor=white" alt="Get Starter Kit on Gumroad" /></a>
+  <a href="https://www.codester.com/items/75670/localai-mobile-react-native-offline-ai-kit?ref=DarkRyoshin"><img src="https://img.shields.io/badge/🛍️%20Buy%20on%20Codester-($39)-0284c7?style=for-the-badge&logo=codeforces&logoColor=white" alt="Buy on Codester" /></a>
   <a href="https://expo.dev"><img src="https://img.shields.io/badge/Expo-SDK%2052-black?style=for-the-badge&logo=expo&logoColor=white" alt="Expo 52" /></a>
   <a href="https://reactnative.dev"><img src="https://img.shields.io/badge/React%20Native-0.76.9-61dafb?style=for-the-badge&logo=react&logoColor=black" alt="React Native 0.76" /></a>
   <img src="https://img.shields.io/badge/Tests-119%20Passing-success?style=for-the-badge&logo=node.js&logoColor=white" alt="119 Tests Passing" />
@@ -17,13 +18,13 @@
 
 ## ⚡ Overview
 
-**LocalAI Mobile** is a production-ready mobile starter kit built with **Expo 52**, **React Native 0.76.9**, and **TypeScript** that allows you to run local GGUF Large Language Models (LLMs) **100% offline** directly on iOS and Android devices using **`llama.rn`** and **SQLite**.
+**LocalAI Mobile** is a production-ready **Expo 52**, **React Native 0.76.9**, and **TypeScript** starter kit to launch your own **100% offline** GGUF Large Language Model (LLM) app on iOS and Android using **`llama.rn`** and **SQLite**—with **$0/month API bills** and complete on-device privacy.
 
-Zero cloud dependencies, zero monthly API bills (OpenAI / Anthropic / Groq), and 100% complete privacy for your end users.
-
-> 💡 **Ready to launch your own offline AI mobile app?**  
-> Skip hundreds of hours of debugging native C++ throttles, background foreground services, and document extractors.  
-> 👉 **[Buy on Codester Marketplace ($39)](https://www.codester.com/items/75670/localai-mobile-react-native-offline-ai-kit?ref=DarkRyoshin)** | **[Download on Gumroad ($39)](https://darkryoshin.gumroad.com/l/localai-mobile)** | **[Architecture Deep-Dive →](ARCHITECTURE.md)** | **[Customization Guide →](CUSTOMIZATION_GUIDE.md)**
+> 📱 **Test It On Your Phone First (Free):** Download the standalone **[Android Demo APK (v1.0.0-demo)](https://github.com/Itsvks17/localai-mobile/releases/tag/v1.0.0-demo)** to verify real 18–25 tok/s offline inference on your own hardware before buying.
+>
+> 🛡️ **7-Day "It Builds" Guarantee:** Follow the Quickstart on Node 22 + JDK 17 + Android SDK. If `npm run typecheck`, `npm test`, or the documented Android build fails and we can't resolve it via email within 48 hours, you get a full refund.
+>
+> 👉 **[Download Free Demo APK](https://github.com/Itsvks17/localai-mobile/releases/tag/v1.0.0-demo)** | **[Get Starter Kit on Gumroad ($39)](https://darkryoshin.gumroad.com/l/localai-mobile)** | **[Buy on Codester ($39)](https://www.codester.com/items/75670/localai-mobile-react-native-offline-ai-kit?ref=DarkRyoshin)** | **[Architecture Deep-Dive →](ARCHITECTURE.md)** | **[Customization Guide →](CUSTOMIZATION_GUIDE.md)**
 
 ### 🎬 Live On-Device Demo
 
@@ -43,10 +44,12 @@ Zero cloud dependencies, zero monthly API bills (OpenAI / Anthropic / Groq), and
 
 ### 1. 🧠 100% Local On-Device Inference
 * Powered by native **`llama.rn`** bindings with GPU/CPU acceleration.
-* Runs standard quantized GGUF models directly on device:
+* Runs standard quantized GGUF models directly on device (`src/constants/models.ts`):
   * **Llama 3.2 1B & 3B Instruct**
-  * **Qwen 2.5 0.5B, 1.5B & 3B Instruct**
-  * **SmolLM2 1.7B & 360M**
+  * **Qwen 2.5 1.5B & 3B Instruct**
+  * **Gemma 2 2B Instruct**
+  * **DeepSeek-R1 Distill 1.5B**
+  * **SmolLM2 1.7B Instruct**
 * In-app HuggingFace model downloader with progress tracking and automatic integrity checks.
 
 ### 2. ⚡ Adaptive C++ Duty-Cycle Throttling
@@ -149,19 +152,22 @@ Verified on physical devices and emulators:
 When you purchase the starter kit, you get immediate access to:
 
 ```text
-LocalAI-Mobile/
+QwertyMobile/
+├── app/                     # Expo Router screens (_layout, index, models, settings)
+├── assets/                  # Icons, splash screen, default wallpaper
+├── modules/                 # Custom Expo native modules (document-reader, inference-control)
+├── plugins/                 # Expo config plugins & adaptive C++ llama.rn patch
 ├── src/
-│   ├── app/                 # Expo Router file-based screens & navigation
-│   ├── components/          # 30+ reusable atomic UI components (chat, models, settings)
-│   ├── hooks/               # useLocalLlm, useChat, useForegroundService, useWallpaper
-│   ├── services/            # llama.rn wrapper, SQLite database, HuggingFace downloader
-│   └── types/               # Strict TypeScript definitions
-├── android/                 # Custom native modules (DocumentParser, ForegroundService)
-├── plugins/                 # Expo config plugins for llama.rn native builds
-├── patches/                 # llama.rn adaptive C++ duty-cycle patch
+│   ├── components/          # Reusable UI components (ChatBubble, Composer, PersonaBar, TelemetryBar)
+│   ├── constants/           # Curated GGUF models, AI personas, default inference config
+│   ├── core/                # llamaEngine, downloadManager, adaptivePerformance, ocrService, cachePolicy
+│   ├── services/            # SQLite db, haptics, modelManager, exportChat, ggufValidation
+│   ├── types/               # Strict TypeScript schemas and definitions
+│   └── ui/                  # Bottom sheets, thinking animation, wallpaper palette
 ├── tests/                   # 119 automated regression & unit tests
-├── QUICKSTART.md            # 5-minute setup guide
-└── README.md                # Full architectural documentation
+├── app.json                 # Expo configuration & native module plugins
+├── eas.json                 # Expo Application Services build profiles
+└── tsconfig.json            # TypeScript compiler settings
 ```
 
 ---
